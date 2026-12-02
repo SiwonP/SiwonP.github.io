@@ -1,0 +1,84 @@
+---
+import { SITE } from '../consts';
+import { LANGS, DEFAULT_LANG, url, stripLang, type Lang } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  /** Override alternate-language URLs (e.g. for posts that are not translated). */
+  alternates?: Partial<Record<Lang, string>>;
+}
+
+const {
+  lang,
+  title,
+  description = SITE.description[lang],
+  image = SITE.ogImage,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  alternates,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image.startsWith('/') ? url(DEFAULT_LANG, image) : image, Astro.site);
+const rest = stripLang(Astro.url.pathname);
+const alt: Partial<Record<Lang, string>> =
+  alternates ?? Object.fromEntries(LANGS.map((l) => [l, url(l, rest)]));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url(DEFAULT_LANG, 'favicon.svg')} />
+    <link rel="sitemap" href={url(DEFAULT_LANG, 'sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} (EN)`} href={url('en', 'rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} (FR)`} href={url('fr', 'rss.xml')} />
+    {Object.entries(alt).map(([l, href]) => (
+      <link rel="alternate" hreflang={l} href={new URL(href!, Astro.site)} />
+    ))}
+    {alt[DEFAULT_LANG] && <link rel="alternate" hreflang="x-default" href={new URL(alt[DEFAULT_LANG]!, Astro.site)} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? SITE.title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+  </head>
+  <body>
+    <Header lang={lang} alternates={alt} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

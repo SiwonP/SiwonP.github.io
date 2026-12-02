@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../i18n/ui';
+---
+
+<Base lang="en" title="404">
+  <h1>Page not found · Page introuvable</h1>
+  <p><a href={url('en')}>Back to home</a> · <a href={url('fr')}>Retour à l’accueil</a></p>
+</Base>

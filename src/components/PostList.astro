@@ -1,0 +1,28 @@
+---
+import { categoryLabels, formatDate, url, type Lang } from '../i18n/ui';
+import { postSlug, type Post } from '../lib/posts';
+
+interface Props { posts: Post[]; lang: Lang; emptyText: string }
+const { posts, lang, emptyText } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="muted">{emptyText}</p>
+) : (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <a class="post-title" href={url(lang, `blog/${postSlug(post)}`)}>{post.data.title}</a>
+        <div class="post-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+          {' · '}
+          <a class="category" href={url(lang, `categories/${post.data.category}`)}>
+            {categoryLabels[lang][post.data.category]}
+          </a>
+          {post.data.draft && <span class="draft">draft</span>}
+        </div>
+        <p>{post.data.description}</p>
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SOCIAL } from '../../consts';
+---
+
+<Base lang="fr" title="À propos" description="À propos de Simon : ingénieur logiciel, data et infrastructure.">
+  <article class="prose about">
+    <h1>À propos</h1>
+    <!-- TODO : remplacer les champs ci-dessous par tes infos. -->
+    <p>
+      Salut, moi c’est Simon. Je travaille sur toute la chaîne data : développement logiciel, data engineering,
+      data science, infrastructure et IA. <em>[TODO : une ou deux phrases sur ton poste actuel et tes sujets.]</em>
+    </p>
+
+    <h2>Ce que je fais</h2>
+    <ul>
+      <li><strong>Dev :</strong> [TODO : langages, frameworks, type de logiciels]</li>
+      <li><strong>Data engineering :</strong> [TODO : ex. Spark, Trino, Iceberg, Polaris, orchestration]</li>
+      <li><strong>Data science :</strong> [TODO : modélisation, expérimentation, outils]</li>
+      <li><strong>Infra :</strong> [TODO : Kubernetes, cloud, IaC, sécurité / OPA]</li>
+      <li><strong>IA :</strong> [TODO : LLM, plateformes ML, MLOps]</li>
+    </ul>
+
+    <h2>Expérience</h2>
+    <ul>
+      <li><strong>[TODO : Poste]</strong>, [Entreprise] — [Années]. [Une ligne sur l’impact.]</li>
+      <li><strong>[TODO : Poste]</strong>, [Entreprise] — [Années]. [Une ligne sur l’impact.]</li>
+    </ul>
+
+    <h2>Formation</h2>
+    <ul>
+      <li>[TODO : Diplôme], [École] — [Année]</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <ul>
+      <li>GitHub : <a href={SOCIAL.github} rel="me">{SOCIAL.github.replace('https://', '')}</a></li>
+      <li>LinkedIn : <a href={SOCIAL.linkedin} rel="me">{SOCIAL.linkedin.replace('https://www.', '')}</a></li>
+    </ul>
+  </article>
+</Base>

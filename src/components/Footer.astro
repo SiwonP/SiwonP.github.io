@@ -1,0 +1,16 @@
+---
+import { SITE, SOCIAL } from '../consts';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p>
+    © {year} {SITE.author} ·
+    <a href={SOCIAL.github} rel="me">GitHub</a> ·
+    <a href={SOCIAL.linkedin} rel="me">LinkedIn</a>
+    {SOCIAL.email && <> · <a href={SOCIAL.email}>Email</a></>}
+  </p>
+</footer>

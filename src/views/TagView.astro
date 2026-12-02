@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { t, type Lang } from '../i18n/ui';
+import type { Post } from '../lib/posts';
+
+interface Props { lang: Lang; tag: string; posts: Post[] }
+const { lang, tag, posts } = Astro.props;
+const tr = t(lang);
+---
+
+<Base lang={lang} title={`#${tag}`}>
+  <p class="muted">{tr('tag.title')}</p>
+  <h1>#{tag}</h1>
+  <PostList posts={posts} lang={lang} emptyText={tr('blog.empty')} />
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { categoryLabels, t, type Lang } from '../i18n/ui';
+import type { Category } from '../consts';
+import { getPosts } from '../lib/posts';
+
+interface Props { lang: Lang; category: Category }
+const { lang, category } = Astro.props;
+const tr = t(lang);
+const label = categoryLabels[lang][category];
+const posts = (await getPosts(lang)).filter((p) => p.data.category === category);
+---
+
+<Base lang={lang} title={label}>
+  <p class="muted">{tr('category.title')}</p>
+  <h1>{label}</h1>
+  <PostList posts={posts} lang={lang} emptyText={tr('blog.empty')} />
+</Base>
