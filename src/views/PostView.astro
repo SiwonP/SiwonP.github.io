@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TagList from '../components/TagList.astro';
+import { categoryLabels, formatDate, t, url, LANGS, type Lang } from '../i18n/ui';
+import { getTranslations, postLang, postSlug, type Post } from '../lib/posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const lang = postLang(post);
+const tr = t(lang);
+const { Content } = await render(post);
+const translations = await getTranslations(post);
+
+// hreflang alternates only for languages that actually have this post.
+const alternates: Partial<Record<Lang, string>> = { [lang]: url(lang, `blog/${postSlug(post)}`) };
+for (const tp of translations) alternates[postLang(tp)] = url(postLang(tp), `blog/${postSlug(tp)}`);
+for (const l of LANGS) if (!alternates[l]) delete alternates[l];
+
+const langNames: Record<Lang, string> = { en: 'English', fr: 'Français' };
+---
+
+<Base
+  lang={lang}
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.ogImage}
+  type="article"
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate}
+  tags={post.data.tags}
+  alternates={alternates}
+>
+  <article class="post">
+    <header>
+      <h1>{post.data.title}</h1>
+      <div class="post-meta">
+        {tr('post.published')} <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+        {post.data.updatedDate && (
+          <> · {tr('post.updated')} <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate, lang)}</time></>
+        )}
+        {' · '}
+        <a class="category" href={url(lang, `categories/${post.data.category}`)}>{categoryLabels[lang][post.data.category]}</a>
+      </div>
+      {translations.length > 0 && (
+        <p class="translations">
+          {tr('post.readIn')}{' '}
+          {translations.map((tp) => (
+            <a href={url(postLang(tp), `blog/${postSlug(tp)}`)} hreflang={postLang(tp)} lang={postLang(tp)}>{langNames[postLang(tp)]}</a>
+          ))}
+        </p>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer>
+      <TagList tags={post.data.tags} lang={lang} />
+    </footer>
+  </article>
+</Base>
