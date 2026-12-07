@@ -1,37 +1,22 @@
 ---
-title: 'Bonjour le monde : de quoi parle ce blog'
-description: 'Un premier article provisoire : ce que je vais écrire ici, et un test rapide de la coloration syntaxique.'
+title: 'Bonjour le monde'
+description: 'Un blog pour partager mes projets, mes expériences et mes réflexions sur la technologie et la société.'
 pubDate: 2026-12-02
 category: dev
-tags: ['meta', 'astro']
+tags: ['meta']
 ---
 
-> Ceci est un article provisoire. Remplace-le ou supprime-le une fois le premier vrai article publié.
+J’ouvre ce blog d’abord pour moi, pour mettre mes idées par écrit et partager ce que
+j’apprends en expérimentant. J’y publierai des retours d’expérience, des notes de
+projet et des expérimentations autour du développement logiciel, du data engineering, de la
+data science, de l’infrastructure et de l’IA.
 
-Bienvenue ! Une fois par mois, je publierai un retour d’expérience concret tiré de mon travail
-en **développement, data engineering, data science, infrastructure et IA**.
+Certains billets partiront des bases, d’autres entreront dans les détails techniques.
+Je partirai de ma propre pratique, avec ce que j’ai compris et les questions que je
+me pose encore.
 
-Au programme :
-
-- comment faire en sorte que moteurs de requête et catalogues s’accordent sur qui voit quoi,
-- des patterns de plateforme data qui ont tenu en production (et ceux qui n’ont pas tenu),
-- de petites expériences reproductibles avec des modèles et des outils.
-
-## Test de coloration syntaxique
-
-```python
-from pyspark.sql import SparkSession
-
-spark = SparkSession.builder.appName("hello").getOrCreate()
-df = spark.range(10).withColumnRenamed("id", "n")
-df.filter("n % 2 = 0").show()
-```
-
-```sql
-SELECT region, count(*) AS orders
-FROM iceberg.sales.orders
-WHERE order_date >= DATE '2026-01-01'
-GROUP BY region;
-```
+J’ai aussi envie de prendre du recul sur la place de la technologie dans la société,
+sur les choix qui orientent son développement et sur la façon dont elle change nos
+vies. D’autres questions de société pourront aussi trouver leur place ici.
 
 Abonne-toi au [flux RSS](/fr/rss.xml) pour suivre les nouveaux articles.
